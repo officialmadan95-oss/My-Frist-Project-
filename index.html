@@ -1,135 +1,154 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bhanu Digital Marketing | Business OS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhanu Digital Marketing | Cloud Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#0b1020;--panel:#121a2e;--panel2:#17223a;--line:#263451;--text:#eef3ff;--muted:#9aa9c5;--purple:#8b5cf6;--blue:#38bdf8;--green:#34d399;--orange:#fbbf24;--red:#fb7185}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Arial,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-.sidebar{background:#0e1629;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:20px}
-.brand{display:flex;gap:11px;align-items:center;padding:5px 8px 18px;border-bottom:1px solid var(--line)}
-.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;font-weight:900;font-size:17px;color:white;box-shadow:0 8px 24px #6d45db55}
-.brand b{display:block;font-size:14px;letter-spacing:.3px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.2px}
-.navlabel{color:#71819f;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;padding:0 10px}
-nav{display:grid;gap:5px}.nav{border:0;background:transparent;color:#aebbd3;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav:hover,.nav.active{background:#202b47;color:white}.nav.active{box-shadow:inset 3px 0 var(--purple)}.nav span:first-child{width:20px;text-align:center}
-.sidebarfoot{margin-top:auto;color:#71819f;font-size:11px;padding:12px}
-main{padding:26px 30px;min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}.eyebrow{color:var(--blue);font-size:11px;text-transform:uppercase;letter-spacing:1.5px}.topbar h1{margin:3px 0 0;font-size:25px}.actions{display:flex;gap:9px;align-items:center}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:9px}.btn.primary{background:linear-gradient(110deg,#7547dc,#4269df);border:0}.btn.small{padding:6px 9px;font-size:12px}.btn.danger{color:#fecdd3;border-color:#713849}
-.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.staticon{width:32px;height:32px;border-radius:10px;background:#273456;display:grid;place-items:center}.statvalue{font-size:25px;font-weight:750;margin:10px 0 2px}.statnote{font-size:11px;color:var(--muted)}
-.two{grid-template-columns:1.3fr 1fr}.sectiontitle{font-size:15px;font-weight:700;margin:0 0 14px}.muted{color:var(--muted)}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
-.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);font-size:12px}th{color:#91a1bf;font-weight:600}td{color:#e2eaff}.pill{display:inline-block;padding:3px 8px;border-radius:30px;background:#263653;color:#bcd1ff;font-size:10px}.pill.green{background:#123b35;color:#7cf0c4}.pill.orange{background:#49391c;color:#ffd77a}
-.toolbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}.field{background:#0d1527;border:1px solid var(--line);color:var(--text);padding:10px 11px;border-radius:9px;min-width:0;width:100%}.search{max-width:280px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid label{display:grid;gap:5px;color:var(--muted);font-size:11px}.formgrid .full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#050914c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.modalbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;width:min(540px,100%);max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modalhead h2{font-size:18px;margin:0}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
-.chartbars{height:170px;display:flex;align-items:end;gap:10px;padding:12px 5px 0}.barcol{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;height:100%}.bar{width:min(34px,80%);background:linear-gradient(180deg,var(--blue),var(--purple));border-radius:7px 7px 2px 2px;min-height:3px}.barlabel{font-size:10px;color:var(--muted)}
-.quick{display:flex;gap:8px;flex-wrap:wrap}.quick .btn{font-size:12px}
-.note{background:#13243b;border:1px solid #284668;padding:12px;border-radius:11px;color:#bcd5f3;font-size:12px;margin-top:15px}
-.mobilemenu{display:none}.page{display:none}.page.active{display:block}
-@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:8;left:-270px;top:0;bottom:0;width:250px;transition:left .2s}.sidebar.open{left:0}main{padding:18px}.mobilemenu{display:inline-block}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
-@media(max-width:520px){.topbar h1{font-size:20px}.stats{gap:9px}.card{padding:13px}.statvalue{font-size:21px}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.actions .btn{padding:8px}.topbar{align-items:flex-start}}
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#192541;--line:#293958;--txt:#eef3ff;--muted:#9eacc7;--accent:#8b7cff;--good:#35c995;--bad:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px Arial,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:white;font-weight:700;cursor:pointer}button.secondary{background:#263653}button.danger{background:#9d334b}.hidden{display:none!important}
+.wrap{max-width:1200px;margin:auto;padding:20px}.brand{font-size:22px;font-weight:800}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.login{max-width:420px;margin:8vh auto}.field{display:grid;gap:6px;margin:12px 0}.field input,.field select,.field textarea{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#0d1528;color:var(--txt)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.nav button{background:#202d49}.nav button.active{background:var(--accent)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:var(--panel2);padding:16px;border-radius:12px}.stat b{font-size:25px;display:block;margin-top:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--muted)}.rowactions{display:flex;gap:6px}.rowactions button{padding:7px 9px;font-size:12px}.notice{padding:11px;border-radius:9px;background:#1a2b45;color:#cbd8f3;margin:10px 0}.error{color:#ff9aaa}.success{color:#6de0b5}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){.wrap{padding:12px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.brand{font-size:19px}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar" id="sidebar">
- <div class="brand"><div class="logo">BDM</div><div><b>BHANU DIGITAL</b><small>MARKETING • BUSINESS OS</small></div></div>
- <div class="navlabel" data-en="WORKSPACE" data-hi="वर्कस्पेस">WORKSPACE</div>
- <nav id="nav">
-  <button class="nav active" data-page="dashboard"><span>▦</span><span data-en="Dashboard" data-hi="डैशबोर्ड">Dashboard</span></button>
-  <button class="nav" data-page="customers"><span>♙</span><span data-en="Customers" data-hi="ग्राहक">Customers</span></button>
-  <button class="nav" data-page="orders"><span>▤</span><span data-en="Orders & Services" data-hi="ऑर्डर और सर्विस">Orders & Services</span></button>
-  <button class="nav" data-page="billing"><span>₹</span><span data-en="Billing & Payments" data-hi="बिलिंग और पेमेंट">Billing & Payments</span></button>
-  <button class="nav" data-page="campaigns"><span>◉</span><span data-en="Campaigns" data-hi="कैंपेन">Campaigns</span></button>
-  <button class="nav" data-page="reports"><span>▥</span><span data-en="Reports" data-hi="रिपोर्ट">Reports</span></button>
- </nav>
- <div class="navlabel" data-en="SYSTEM" data-hi="सिस्टम">SYSTEM</div>
- <nav><button class="nav" data-page="settings"><span>⚙</span><span data-en="Settings & Backup" data-hi="सेटिंग और बैकअप">Settings & Backup</span></button></nav>
- <div class="sidebarfoot">© 2027 Bhanu Digital Marketing<br><span data-en="Single-admin workspace" data-hi="सिंगल एडमिन वर्कस्पेस">Single-admin workspace</span></div>
-</aside>
-<main>
- <div class="topbar"><div style="display:flex;gap:10px;align-items:center"><button class="btn mobilemenu" id="menuBtn">☰</button><div><div class="eyebrow">BHANU DIGITAL MARKETING</div><h1 id="pageTitle">Dashboard</h1></div></div><div class="actions"><button class="btn" id="langBtn">हिंदी</button><button class="btn primary" id="quickAdd">＋ <span data-en="Add New" data-hi="नया जोड़ें">Add New</span></button></div></div>
+<div class="wrap">
+  <section id="loginView" class="panel login">
+    <div class="brand">BHANU <span style="color:var(--accent)">DIGITAL</span> MARKETING</div>
+    <p class="muted">Secure Cloud Admin Login</p>
+    <div class="field"><label>ईमेल</label><input id="email" type="email" placeholder="अपना admin email लिखें" autocomplete="username"></div>
+    <div class="field"><label>पासवर्ड</label><input id="password" type="password" placeholder="अपना password लिखें" autocomplete="current-password"></div>
+    <button id="loginBtn" style="width:100%">Login करें</button>
+    <p id="loginMsg" class="muted"></p>
+    <div class="notice">यह लॉगिन आपके पहले से बनाए गए Supabase Auth यूज़र से होगा। नया अकाउंट यहाँ नहीं बनेगा।</div>
+  </section>
 
- <section class="page active" id="dashboard">
-  <div class="grid stats">
-   <div class="card"><div class="stathead"><span data-en="Total Customers" data-hi="कुल ग्राहक">Total Customers</span><span class="staticon">♙</span></div><div class="statvalue" id="sCustomers">0</div><div class="statnote" data-en="Saved in your workspace" data-hi="आपके वर्कस्पेस में सेव">Saved in your workspace</div></div>
-   <div class="card"><div class="stathead"><span data-en="Total Sales" data-hi="कुल बिक्री">Total Sales</span><span class="staticon">₹</span></div><div class="statvalue" id="sSales">₹0</div><div class="statnote" data-en="Value of all orders" data-hi="सभी ऑर्डर की कुल कीमत">Value of all orders</div></div>
-   <div class="card"><div class="stathead"><span data-en="Received" data-hi="प्राप्त पेमेंट">Received</span><span class="staticon">✓</span></div><div class="statvalue" id="sReceived">₹0</div><div class="statnote" data-en="Payments recorded" data-hi="दर्ज किए गए पेमेंट">Payments recorded</div></div>
-   <div class="card"><div class="stathead"><span data-en="Pending" data-hi="बाकी पेमेंट">Pending</span><span class="staticon">◷</span></div><div class="statvalue" id="sPending">₹0</div><div class="statnote" data-en="Outstanding balance" data-hi="बकाया राशि">Outstanding balance</div></div>
-  </div>
-  <div class="grid two">
-   <div class="card"><h3 class="sectiontitle" data-en="Business Overview" data-hi="बिजनेस ओवरव्यू">Business Overview</h3><div class="muted" style="font-size:11px" data-en="Sales by recent orders" data-hi="हाल के ऑर्डर के अनुसार बिक्री">Sales by recent orders</div><div class="chartbars" id="salesChart"></div></div>
-   <div class="card"><h3 class="sectiontitle" data-en="Quick Actions" data-hi="क्विक एक्शन">Quick Actions</h3><div class="quick"><button class="btn" data-open="customers">＋ <span data-en="Add Customer" data-hi="ग्राहक जोड़ें">Add Customer</span></button><button class="btn" data-open="orders">＋ <span data-en="Create Order" data-hi="ऑर्डर बनाएं">Create Order</span></button><button class="btn" data-open="campaigns">＋ <span data-en="Log Campaign" data-hi="कैंपेन दर्ज करें">Log Campaign</span></button></div><div class="note" data-en="Your records are stored in this browser on this device. Export a backup regularly. Cloud sync and messaging APIs are not connected yet." data-hi="आपका डेटा इसी डिवाइस के इस ब्राउज़र में सेव होता है। नियमित बैकअप एक्सपोर्ट करें। क्लाउड सिंक और मैसेजिंग API अभी कनेक्ट नहीं हैं।">Your records are stored in this browser on this device. Export a backup regularly. Cloud sync and messaging APIs are not connected yet.</div></div>
-  </div>
-  <div class="card" style="margin-top:15px"><h3 class="sectiontitle" data-en="Recent Orders" data-hi="हाल के ऑर्डर">Recent Orders</h3><div id="recentOrders"></div></div>
- </section>
+  <main id="appView" class="hidden">
+    <header class="top">
+      <div><div class="brand">BHANU DIGITAL MARKETING</div><div class="muted">All-in-One Business Cloud System</div></div>
+      <div><span id="userEmail" class="muted"></span> <button class="secondary" id="logoutBtn">Logout</button></div>
+    </header>
+    <nav class="nav">
+      <button class="active" data-tab="home">Dashboard</button>
+      <button data-tab="customers">Customers</button>
+      <button data-tab="orders">Orders</button>
+      <button data-tab="payments">Payments</button>
+      <button data-tab="campaigns">Campaigns</button>
+    </nav>
+    <div id="status" class="notice">Cloud database से कनेक्ट हो रहा है…</div>
+    <section id="home" class="tab">
+      <div class="stats">
+        <div class="stat">कुल ग्राहक<b id="sCustomers">0</b></div>
+        <div class="stat">कुल ऑर्डर<b id="sOrders">0</b></div>
+        <div class="stat">कुल पेमेंट<b id="sPaid">₹0</b></div>
+        <div class="stat">कैंपेन<b id="sCampaigns">0</b></div>
+      </div>
+      <div class="panel"><h3>आपका Cloud Dashboard तैयार है</h3><p class="muted">यहाँ जो रिकॉर्ड जोड़ेंगे, वह आपके Supabase प्रोजेक्ट में सेव होगा और इसी अकाउंट से लॉगिन करने पर उपलब्ध रहेगा।</p></div>
+    </section>
 
- <section class="page" id="customers"><div class="card"><div class="toolbar"><div><h3 class="sectiontitle" data-en="Customer Directory" data-hi="ग्राहक सूची">Customer Directory</h3><div class="muted" style="font-size:11px" data-en="Manage leads and existing customers" data-hi="लीड और मौजूदा ग्राहकों को मैनेज करें">Manage leads and existing customers</div></div><button class="btn primary" id="addCustomer">＋ <span data-en="Add Customer" data-hi="ग्राहक जोड़ें">Add Customer</span></button></div><input class="field search" id="customerSearch" placeholder="Search name or mobile..." oninput="renderCustomers()"><div class="tablewrap" style="margin-top:12px" id="customerTable"></div></div></section>
+    <section id="customers" class="tab hidden">
+      <div class="sectionhead"><h2>Customer Management</h2><button onclick="showForm('customer')">+ ग्राहक जोड़ें</button></div>
+      <div id="customerForm" class="panel hidden">
+        <h3>नया ग्राहक</h3><div class="grid">
+          <div class="field"><label>नाम *</label><input id="cName"></div>
+          <div class="field"><label>मोबाइल</label><input id="cPhone" inputmode="tel"></div>
+          <div class="field"><label>WhatsApp</label><input id="cWhatsapp" inputmode="tel"></div>
+          <div class="field"><label>Email</label><input id="cEmail" type="email"></div>
+          <div class="field"><label>Lead Source</label><input id="cSource" placeholder="Instagram / Referral"></div>
+          <div class="field"><label>Service Interest</label><select id="cService"><option value="">चुनें</option><option>WhatsApp Marketing</option><option>SMS Marketing</option><option>Bulk Voice Call</option><option>SEO</option><option>SMO</option><option>Other</option></select></div>
+          <div class="field"><label>Status</label><select id="cStatus"><option>New</option><option>Contacted</option><option>Interested</option><option>Converted</option><option>Lost</option></select></div>
+          <div class="field"><label>Follow-up Date</label><input id="cFollow" type="date"></div>
+        </div><div class="field"><label>Notes</label><textarea id="cNotes"></textarea></div>
+        <button onclick="addCustomer()">Save Customer</button> <button class="secondary" onclick="hideForm('customerForm')">Cancel</button>
+      </div>
+      <div class="panel tablewrap"><table><thead><tr><th>नाम</th><th>मोबाइल</th><th>सर्विस</th><th>स्टेटस</th><th>कार्य</th></tr></thead><tbody id="customerRows"></tbody></table></div>
+    </section>
 
- <section class="page" id="orders"><div class="card"><div class="toolbar"><div><h3 class="sectiontitle" data-en="Orders & Services" data-hi="ऑर्डर और सर्विस">Orders & Services</h3><div class="muted" style="font-size:11px" data-en="Track customer purchases and delivery" data-hi="ग्राहक की खरीद और डिलीवरी ट्रैक करें">Track customer purchases and delivery</div></div><button class="btn primary" id="addOrder">＋ <span data-en="Create Order" data-hi="ऑर्डर बनाएं">Create Order</span></button></div><div class="tablewrap" id="ordersTable"></div></div></section>
+    <section id="orders" class="tab hidden">
+      <div class="sectionhead"><h2>Orders & Services</h2><button onclick="showForm('order')">+ ऑर्डर जोड़ें</button></div>
+      <div id="orderForm" class="panel hidden">
+        <h3>नया ऑर्डर</h3>
+        <div class="grid">
+          <div class="field"><label>ग्राहक</label><select id="oCustomer"></select></div>
+          <div class="field"><label>Service *</label><select id="oService"><option>WhatsApp Marketing</option><option>SMS Marketing</option><option>Bulk Voice Call</option><option>SEO</option><option>SMO</option><option>Other</option></select></div>
+          <div class="field"><label>कुल राशि</label><input id="oAmount" type="number" min="0" value="0"></div>
+          <div class="field"><label>Paid Amount</label><input id="oPaid" type="number" min="0" value="0"></div>
+          <div class="field"><label>Status</label><select id="oStatus"><option>Pending</option><option>In Progress</option><option>Completed</option><option>Cancelled</option></select></div>
+          <div class="field"><label>Order Date</label><input id="oDate" type="date"></div>
+        </div><div class="field"><label>Notes</label><textarea id="oNotes"></textarea></div>
+        <button onclick="addOrder()">Save Order</button> <button class="secondary" onclick="hideForm('orderForm')">Cancel</button>
+      </div>
+      <div class="panel tablewrap"><table><thead><tr><th>ग्राहक</th><th>सर्विस</th><th>राशि</th><th>Paid</th><th>Status</th><th>कार्य</th></tr></thead><tbody id="orderRows"></tbody></table></div>
+    </section>
 
- <section class="page" id="billing"><div class="card"><div class="toolbar"><div><h3 class="sectiontitle" data-en="Billing & Payments" data-hi="बिलिंग और पेमेंट">Billing & Payments</h3><div class="muted" style="font-size:11px" data-en="Record payments and view balances" data-hi="पेमेंट दर्ज करें और बकाया देखें">Record payments and view balances</div></div><button class="btn" id="exportInvoices">↓ <span data-en="Export CSV" data-hi="CSV एक्सपोर्ट">Export CSV</span></button></div><div class="tablewrap" id="billingTable"></div></div></section>
+    <section id="payments" class="tab hidden">
+      <div class="sectionhead"><h2>Payments</h2><button onclick="showForm('payment')">+ पेमेंट जोड़ें</button></div>
+      <div id="paymentForm" class="panel hidden">
+        <div class="grid">
+          <div class="field"><label>Order</label><select id="pOrder"></select></div>
+          <div class="field"><label>Customer</label><select id="pCustomer"></select></div>
+          <div class="field"><label>Amount *</label><input id="pAmount" type="number" min="1"></div>
+          <div class="field"><label>Payment Method</label><select id="pMethod"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Other</option></select></div>
+          <div class="field"><label>Date</label><input id="pDate" type="date"></div>
+        </div><div class="field"><label>Notes</label><textarea id="pNotes"></textarea></div>
+        <button onclick="addPayment()">Save Payment</button> <button class="secondary" onclick="hideForm('paymentForm')">Cancel</button>
+      </div>
+      <div class="panel tablewrap"><table><thead><tr><th>तारीख</th><th>ग्राहक</th><th>राशि</th><th>तरीका</th><th>कार्य</th></tr></thead><tbody id="paymentRows"></tbody></table></div>
+    </section>
 
- <section class="page" id="campaigns"><div class="card"><div class="toolbar"><div><h3 class="sectiontitle" data-en="Marketing Campaign Log" data-hi="मार्केटिंग कैंपेन रिकॉर्ड">Marketing Campaign Log</h3><div class="muted" style="font-size:11px" data-en="Plan and record WhatsApp, SMS, Voice, SEO and SMO work" data-hi="WhatsApp, SMS, Voice, SEO और SMO का काम दर्ज करें">Plan and record WhatsApp, SMS, Voice, SEO and SMO work</div></div><button class="btn primary" id="addCampaign">＋ <span data-en="Add Campaign" data-hi="कैंपेन जोड़ें">Add Campaign</span></button></div><div class="note" data-en="This module records campaigns only. Sending messages/calls requires approved provider APIs, consent and applicable compliance setup." data-hi="यह मॉड्यूल अभी कैंपेन का रिकॉर्ड रखता है। मैसेज/कॉल भेजने के लिए अधिकृत API, ग्राहक की सहमति और जरूरी अनुपालन सेटअप चाहिए।">This module records campaigns only. Sending messages/calls requires approved provider APIs, consent and applicable compliance setup.</div><div class="tablewrap" id="campaignTable" style="margin-top:12px"></div></div></section>
-
- <section class="page" id="reports"><div class="grid stats"><div class="card"><div class="stathead"><span data-en="Orders" data-hi="ऑर्डर">Orders</span><span>▤</span></div><div class="statvalue" id="rOrders">0</div></div><div class="card"><div class="stathead"><span data-en="Campaigns" data-hi="कैंपेन">Campaigns</span><span>◉</span></div><div class="statvalue" id="rCampaigns">0</div></div><div class="card"><div class="stathead"><span data-en="Average Order" data-hi="औसत ऑर्डर">Average Order</span><span>₹</span></div><div class="statvalue" id="rAverage">₹0</div></div><div class="card"><div class="stathead"><span data-en="Collection Rate" data-hi="पेमेंट वसूली">Collection Rate</span><span>％</span></div><div class="statvalue" id="rRate">0%</div></div></div><div class="card"><h3 class="sectiontitle" data-en="Business Summary" data-hi="बिजनेस सारांश">Business Summary</h3><div id="reportSummary" class="muted"></div><div style="margin-top:15px"><button class="btn" id="exportReport">↓ <span data-en="Download Orders CSV" data-hi="ऑर्डर CSV डाउनलोड">Download Orders CSV</span></button></div></div></section>
-
- <section class="page" id="settings"><div class="grid two"><div class="card"><h3 class="sectiontitle" data-en="Business Profile" data-hi="बिजनेस प्रोफाइल">Business Profile</h3><div class="formgrid"><label class="full"><span data-en="Business Name" data-hi="बिजनेस का नाम">Business Name</span><input class="field" id="businessName" value="Bhanu Digital Marketing"></label><label><span data-en="Phone" data-hi="फोन">Phone</span><input class="field" id="businessPhone" placeholder="Your business number"></label><label><span data-en="Email" data-hi="ईमेल">Email</span><input class="field" id="businessEmail" placeholder="Email address"></label><label class="full"><span data-en="Address" data-hi="पता">Address</span><input class="field" id="businessAddress" placeholder="Business address"></label></div><button class="btn primary" style="margin-top:13px" id="saveProfile" data-en="Save Profile" data-hi="प्रोफाइल सेव करें">Save Profile</button></div><div class="card"><h3 class="sectiontitle" data-en="Data Backup" data-hi="डेटा बैकअप">Data Backup</h3><p class="muted" style="font-size:12px" data-en="Download a JSON backup of all customers, orders and campaigns. Keep it safe. You can restore it later in this browser." data-hi="सभी ग्राहकों, ऑर्डर और कैंपेन का JSON बैकअप डाउनलोड करें। इसे सुरक्षित रखें और जरूरत पर वापस इम्पोर्ट करें।">Download a JSON backup of all customers, orders and campaigns. Keep it safe. You can restore it later in this browser.</p><div class="quick"><button class="btn primary" id="backupBtn">↓ <span data-en="Download Backup" data-hi="बैकअप डाउनलोड">Download Backup</span></button><label class="btn">↑ <span data-en="Restore Backup" data-hi="बैकअप वापस लाएं">Restore Backup</span><input type="file" id="restoreFile" accept=".json,application/json" hidden></label></div><div class="note" data-en="Important: local browser storage is not a substitute for a cloud database. Clearing browser data may erase records. Export backups regularly." data-hi="महत्वपूर्ण: ब्राउज़र स्टोरेज क्लाउड डेटाबेस का विकल्प नहीं है। ब्राउज़र डेटा साफ करने पर रिकॉर्ड मिट सकते हैं। नियमित बैकअप लें।">Important: local browser storage is not a substitute for a cloud database. Clearing browser data may erase records. Export backups regularly.</div></div></div></section>
-</main></div>
-
-<div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle"></h2><button class="btn small" id="closeModal">✕</button></div><div id="modalBody"></div><div class="modalactions"><button class="btn" id="cancelModal" data-en="Cancel" data-hi="रद्द करें">Cancel</button><button class="btn primary" id="saveModal" data-en="Save" data-hi="सेव करें">Save</button></div></div></div>
-<div id="toast" style="position:fixed;bottom:20px;right:20px;background:#243454;border:1px solid #52658b;padding:11px 16px;border-radius:10px;display:none;z-index:20"></div>
+    <section id="campaigns" class="tab hidden">
+      <div class="sectionhead"><h2>Marketing Campaigns</h2><button onclick="showForm('campaign')">+ कैंपेन जोड़ें</button></div>
+      <div id="campaignForm" class="panel hidden">
+        <div class="grid">
+          <div class="field"><label>Campaign Name *</label><input id="mName"></div>
+          <div class="field"><label>Channel</label><select id="mChannel"><option>WhatsApp</option><option>SMS</option><option>Voice Call</option><option>SEO</option><option>SMO</option><option>Other</option></select></div>
+          <div class="field"><label>Budget</label><input id="mBudget" type="number" min="0" value="0"></div>
+          <div class="field"><label>Sent Count</label><input id="mSent" type="number" min="0" value="0"></div>
+          <div class="field"><label>Status</label><select id="mStatus"><option>Draft</option><option>Running</option><option>Completed</option><option>Paused</option></select></div>
+        </div><div class="field"><label>Notes</label><textarea id="mNotes"></textarea></div>
+        <button onclick="addCampaign()">Save Campaign</button> <button class="secondary" onclick="hideForm('campaignForm')">Cancel</button>
+      </div>
+      <div class="panel tablewrap"><table><thead><tr><th>कैंपेन</th><th>चैनल</th><th>बजट</th><th>स्टेटस</th><th>कार्य</th></tr></thead><tbody id="campaignRows"></tbody></table></div>
+    </section>
+  </main>
+</div>
 <script>
-const KEY='bdm_business_os_v1';
-let data=JSON.parse(localStorage.getItem(KEY)||'{"customers":[],"orders":[],"campaigns":[],"profile":{}}');
-let lang='en', modalType='';
-const $=id=>document.getElementById(id), money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-const tr=(en,hi)=>lang==='hi'?hi:en;
-function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
-function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2400)}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function table(headers,rows){if(!rows.length)return `<div class="empty">${tr('No records yet. Add your first record.','अभी कोई रिकॉर्ड नहीं है। पहला रिकॉर्ड जोड़ें।')}</div>`;return `<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`}
-function setPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.nav[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('pageTitle').textContent=({dashboard:tr('Dashboard','डैशबोर्ड'),customers:tr('Customers','ग्राहक'),orders:tr('Orders & Services','ऑर्डर और सर्विस'),billing:tr('Billing & Payments','बिलिंग और पेमेंट'),campaigns:tr('Campaigns','कैंपेन'),reports:tr('Reports','रिपोर्ट'),settings:tr('Settings & Backup','सेटिंग और बैकअप')})[p];$('sidebar').classList.remove('open')}
-document.querySelectorAll('.nav[data-page]').forEach(b=>b.onclick=()=>setPage(b.dataset.page));
-$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
-$('langBtn').onclick=()=>{lang=lang==='en'?'hi':'en';$('langBtn').textContent=lang==='en'?'हिंदी':'English';document.querySelectorAll('[data-en][data-hi]').forEach(e=>{if(e.tagName==='INPUT')return;e.textContent=e.dataset[lang]});$('customerSearch').placeholder=tr('Search name or mobile...','नाम या मोबाइल खोजें...');renderAll();setPage(document.querySelector('.page.active').id)};
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{let p=b.dataset.open;setPage(p);if(p==='customers')openModal('customer');if(p==='orders')openModal('order');if(p==='campaigns')openModal('campaign')});
-$('quickAdd').onclick=()=>openModal('customer');
-$('addCustomer').onclick=()=>openModal('customer');$('addOrder').onclick=()=>openModal('order');$('addCampaign').onclick=()=>openModal('campaign');
-function openModal(type){modalType=type;$('modal').classList.add('show');let title={customer:tr('Add Customer','ग्राहक जोड़ें'),order:tr('Create Order','ऑर्डर बनाएं'),campaign:tr('Add Campaign','कैंपेन जोड़ें')}[type];$('modalTitle').textContent=title;
-let customerOpts=data.customers.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} — ${esc(c.phone)}</option>`).join('');
-let body='';
-if(type==='customer')body=`<div class="formgrid"><label><span>${tr('Full Name','पूरा नाम')} *</span><input class="field" id="f_name" required></label><label><span>${tr('Mobile Number','मोबाइल नंबर')} *</span><input class="field" id="f_phone" required></label><label><span>${tr('Email','ईमेल')}</span><input class="field" id="f_email"></label><label><span>${tr('Lead Source','कहाँ से आया')}</span><select class="field" id="f_source"><option>Instagram</option><option>WhatsApp</option><option>Facebook</option><option>Website</option><option>Referral</option><option>Other</option></select></label><label><span>${tr('Interested Service','रुचि वाली सर्विस')}</span><select class="field" id="f_service"><option>WhatsApp Marketing</option><option>Bulk SMS</option><option>Bulk Voice Call</option><option>SEO</option><option>SMO</option><option>Other</option></select></label><label><span>${tr('Status','स्थिति')}</span><select class="field" id="f_status"><option>New</option><option>Interested</option><option>Customer</option><option>Follow-up</option></select></label><label class="full"><span>${tr('Notes','नोट्स')}</span><textarea class="field" id="f_notes" rows="2"></textarea></label></div>`;
-if(type==='order')body=`<div class="formgrid"><label class="full"><span>${tr('Customer','ग्राहक')} *</span><select class="field" id="f_customer"><option value="">${tr('Select customer','ग्राहक चुनें')}</option>${customerOpts}</select></label><label><span>${tr('Service','सर्विस')}</span><select class="field" id="f_service"><option>WhatsApp Marketing</option><option>Bulk SMS</option><option>Bulk Voice Call</option><option>SEO</option><option>SMO</option><option>Website / Other</option></select></label><label><span>${tr('Order Amount (₹)','ऑर्डर राशि (₹)')}</span><input class="field" id="f_amount" type="number" min="0" step="0.01"></label><label><span>${tr('Paid Amount (₹)','प्राप्त राशि (₹)')}</span><input class="field" id="f_paid" type="number" min="0" step="0.01" value="0"></label><label><span>${tr('Order Status','ऑर्डर स्थिति')}</span><select class="field" id="f_status"><option>Pending</option><option>In Progress</option><option>Completed</option><option>Cancelled</option></select></label><label class="full"><span>${tr('Description / Notes','विवरण / नोट्स')}</span><textarea class="field" id="f_notes" rows="2"></textarea></label></div>`;
-if(type==='campaign')body=`<div class="formgrid"><label><span>${tr('Campaign Name','कैंपेन नाम')}</span><input class="field" id="f_name"></label><label><span>${tr('Channel','चैनल')}</span><select class="field" id="f_channel"><option>WhatsApp</option><option>SMS</option><option>Voice Call</option><option>SEO</option><option>SMO</option></select></label><label><span>${tr('Customer (optional)','ग्राहक (वैकल्पिक)')}</span><select class="field" id="f_customer"><option value="">—</option>${customerOpts}</select></label><label><span>${tr('Campaign Cost (₹)','कैंपेन खर्च (₹)')}</span><input class="field" id="f_cost" type="number" min="0" value="0"></label><label><span>${tr('Status','स्थिति')}</span><select class="field" id="f_status"><option>Planned</option><option>Running</option><option>Completed</option></select></label><label><span>${tr('Date','तारीख')}</span><input class="field" id="f_date" type="date" value="${new Date().toISOString().slice(0,10)}"></label></div>`;
-$('modalBody').innerHTML=body}
-function closeModal(){$('modal').classList.remove('show')}
-$('closeModal').onclick=$('cancelModal').onclick=closeModal;
-$('saveModal').onclick=()=>{let v=id=>$(id)?.value?.trim()||'';let id=Date.now().toString();
-if(modalType==='customer'){if(!v('f_name')||!v('f_phone'))return toast(tr('Name and mobile are required','नाम और मोबाइल नंबर जरूरी हैं'));data.customers.push({id,name:v('f_name'),phone:v('f_phone'),email:v('f_email'),source:v('f_source'),service:v('f_service'),status:v('f_status'),notes:v('f_notes'),created:new Date().toISOString()})}
-if(modalType==='order'){if(!v('f_customer'))return toast(tr('Please select a customer','कृपया ग्राहक चुनें'));let amount=+v('f_amount'),paid=+v('f_paid');if(amount<0||paid<0||paid>amount)return toast(tr('Check order and paid amounts','ऑर्डर और प्राप्त राशि जांचें'));data.orders.push({id,customerId:v('f_customer'),service:v('f_service'),amount,paid,status:v('f_status'),notes:v('f_notes'),date:new Date().toISOString()})}
-if(modalType==='campaign'){data.campaigns.push({id,name:v('f_name')||v('f_channel'),channel:v('f_channel'),customerId:v('f_customer'),cost:+v('f_cost')||0,status:v('f_status'),date:v('f_date')})}
-closeModal();save();toast(tr('Saved successfully','सफलतापूर्वक सेव हुआ'))};
-function customerName(id){return data.customers.find(c=>c.id===id)?.name||tr('Unknown customer','अज्ञात ग्राहक')}
-function renderCustomers(){let q=($('customerSearch')?.value||'').toLowerCase();let rows=data.customers.filter(c=>(c.name+c.phone+c.email).toLowerCase().includes(q)).map(c=>`<tr><td><b>${esc(c.name)}</b><br><span class="muted">${esc(c.email)}</span></td><td>${esc(c.phone)}</td><td>${esc(c.source)}</td><td>${esc(c.service)}</td><td><span class="pill">${esc(c.status)}</span></td><td><button class="btn small danger" onclick="removeRecord('customers','${c.id}')">${tr('Delete','हटाएं')}</button></td></tr>`);$('customerTable').innerHTML=table([tr('Customer','ग्राहक'),tr('Mobile','मोबाइल'),tr('Source','स्रोत'),tr('Interest','रुचि'),tr('Status','स्थिति'),tr('Action','एक्शन')],rows)}
-function renderOrders(){let rows=data.orders.map(o=>`<tr><td>${new Date(o.date).toLocaleDateString()}</td><td>${esc(customerName(o.customerId))}</td><td>${esc(o.service)}</td><td>${money(o.amount)}</td><td>${money(o.paid)}</td><td>${money(o.amount-o.paid)}</td><td><span class="pill ${o.status==='Completed'?'green':'orange'}">${esc(o.status)}</span></td><td><button class="btn small" onclick="invoice('${o.id}')">${tr('Invoice','बिल')}</button> <button class="btn small danger" onclick="removeRecord('orders','${o.id}')">${tr('Delete','हटाएं')}</button></td></tr>`);$('ordersTable').innerHTML=table([tr('Date','तारीख'),tr('Customer','ग्राहक'),tr('Service','सर्विस'),tr('Amount','राशि'),tr('Paid','प्राप्त'),tr('Due','बाकी'),tr('Status','स्थिति'),tr('Action','एक्शन')],rows)}
-function renderBilling(){let rows=data.orders.map(o=>`<tr><td>${esc(customerName(o.customerId))}</td><td>${esc(o.service)}</td><td>${money(o.amount)}</td><td>${money(o.paid)}</td><td>${money(o.amount-o.paid)}</td><td><button class="btn small" onclick="invoice('${o.id}')">${tr('View Invoice','बिल देखें')}</button> <button class="btn small" onclick="recordPayment('${o.id}')">${tr('Add Payment','पेमेंट जोड़ें')}</button></td></tr>`);$('billingTable').innerHTML=table([tr('Customer','ग्राहक'),tr('Service','सर्विस'),tr('Total','कुल'),tr('Received','प्राप्त'),tr('Due','बाकी'),tr('Action','एक्शन')],rows)}
-function renderCampaigns(){let rows=data.campaigns.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.channel)}</td><td>${esc(customerName(c.customerId))}</td><td>${money(c.cost)}</td><td><span class="pill">${esc(c.status)}</span></td><td>${esc(c.date)}</td><td><button class="btn small danger" onclick="removeRecord('campaigns','${c.id}')">${tr('Delete','हटाएं')}</button></td></tr>`);$('campaignTable').innerHTML=table([tr('Campaign','कैंपेन'),tr('Channel','चैनल'),tr('Customer','ग्राहक'),tr('Cost','खर्च'),tr('Status','स्थिति'),tr('Date','तारीख'),tr('Action','एक्शन')],rows)}
-function removeRecord(type,id){if(confirm(tr('Delete this record?','क्या यह रिकॉर्ड हटाना है?'))){data[type]=data[type].filter(x=>x.id!==id);save()}}
-function invoice(id){let o=data.orders.find(x=>x.id===id),c=data.customers.find(x=>x.id===o.customerId);let w=window.open('','_blank');w.document.write(`<html><head><title>Invoice</title><style>body{font:15px Arial;padding:35px;color:#222}h1{color:#6042bb}table{width:100%;border-collapse:collapse;margin-top:25px}td,th{padding:12px;border:1px solid #ddd;text-align:left}.total{font-size:20px;font-weight:bold;text-align:right;margin-top:20px}</style></head><body><h1>BHANU DIGITAL MARKETING</h1><p>INVOICE • ${o.id}</p><hr><h3>Bill To: ${esc(c?.name||'Customer')}</h3><p>Mobile: ${esc(c?.phone||'')}</p><table><tr><th>Service</th><th>Amount</th><th>Paid</th><th>Due</th></tr><tr><td>${esc(o.service)}</td><td>${money(o.amount)}</td><td>${money(o.paid)}</td><td>${money(o.amount-o.paid)}</td></tr></table><div class="total">Total: ${money(o.amount)}</div><p>Thank you for your business.</p><button onclick="window.print()">Print / Save PDF</button></body></html>`);w.document.close()}
-function recordPayment(id){let o=data.orders.find(x=>x.id===id);let n=prompt(tr('Enter payment received (₹)','प्राप्त पेमेंट दर्ज करें (₹)'));if(n===null)return;let v=Number(n);if(!Number.isFinite(v)||v<=0||v>o.amount-o.paid)return toast(tr('Enter a valid amount within due balance','बकाया राशि के अंदर सही रकम दर्ज करें'));o.paid+=v;save();toast(tr('Payment recorded','पेमेंट दर्ज हुआ'))}
-function renderDashboard(){let sales=data.orders.reduce((a,o)=>a+o.amount,0),paid=data.orders.reduce((a,o)=>a+o.paid,0);$('sCustomers').textContent=data.customers.length;$('sSales').textContent=money(sales);$('sReceived').textContent=money(paid);$('sPending').textContent=money(sales-paid);let recent=[...data.orders].reverse().slice(0,5);$('recentOrders').innerHTML=table([tr('Customer','ग्राहक'),tr('Service','सर्विस'),tr('Amount','राशि'),tr('Status','स्थिति')],recent.map(o=>`<tr><td>${esc(customerName(o.customerId))}</td><td>${esc(o.service)}</td><td>${money(o.amount)}</td><td>${esc(o.status)}</td></tr>`));let last=data.orders.slice(-7);let max=Math.max(1,...last.map(o=>o.amount));$('salesChart').innerHTML=last.length?last.map((o,i)=>`<div class="barcol"><div class="bar" style="height:${Math.max(4,o.amount/max*125)}px"></div><div class="barlabel">${i+1}</div></div>`).join(''):`<div class="empty" style="width:100%">No sales data yet</div>`}
-function renderReports(){let sales=data.orders.reduce((a,o)=>a+o.amount,0),paid=data.orders.reduce((a,o)=>a+o.paid,0);$('rOrders').textContent=data.orders.length;$('rCampaigns').textContent=data.campaigns.length;$('rAverage').textContent=money(data.orders.length?sales/data.orders.length:0);$('rRate').textContent=(sales?Math.round(paid/sales*100):0)+'%';$('reportSummary').innerHTML=`${tr('Customers','ग्राहक')}: <b>${data.customers.length}</b><br>${tr('Total sales','कुल बिक्री')}: <b>${money(sales)}</b><br>${tr('Payments received','प्राप्त पेमेंट')}: <b>${money(paid)}</b><br>${tr('Outstanding balance','बकाया राशि')}: <b>${money(sales-paid)}</b><br>${tr('Campaign costs logged','दर्ज कैंपेन खर्च')}: <b>${money(data.campaigns.reduce((a,c)=>a+c.cost,0))}</b>`}
-function renderAll(){renderDashboard();renderCustomers();renderOrders();renderBilling();renderCampaigns();renderReports()}
-function download(name,content,type='text/csv'){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-function csv(rows){return rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n')}
-function orderCSV(){download('bhanu-orders.csv',csv([['Date','Customer','Service','Amount','Paid','Due','Status'],...data.orders.map(o=>[o.date,customerName(o.customerId),o.service,o.amount,o.paid,o.amount-o.paid,o.status])]))}
-$('exportReport').onclick=orderCSV;$('exportInvoices').onclick=orderCSV;
-$('backupBtn').onclick=()=>download('bhanu-digital-backup.json',JSON.stringify(data,null,2),'application/json');
-$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.customers)||!Array.isArray(d.orders)||!Array.isArray(d.campaigns))throw Error();if(confirm(tr('Replace current data with this backup?','मौजूदा डेटा को इस बैकअप से बदलें?'))){data=d;save();toast(tr('Backup restored','बैकअप वापस आ गया'))}}catch{toast(tr('Invalid backup file','गलत बैकअप फाइल'))}e.target.value=''};
-$('saveProfile').onclick=()=>{data.profile={name:$('businessName').value,phone:$('businessPhone').value,email:$('businessEmail').value,address:$('businessAddress').value};save();toast(tr('Profile saved','प्रोफाइल सेव हुई'))};
-renderAll();
+const SUPABASE_URL = 'https://vkgtthvmsmzklolpwdzb.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_SiPTioBBR_Xy-eCCGrgFXg_b2Whw-i';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let customers=[], orders=[], payments=[], campaigns=[];
+const $=id=>document.getElementById(id);
+const msg=(s,err=false)=>{$('status').textContent=s;$('status').className=err?'notice error':'notice success'};
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showForm(type){$(type+'Form').classList.remove('hidden');}
+function hideForm(id){$(id).classList.add('hidden');}
+function dateToday(){return new Date().toISOString().slice(0,10)}
+$('oDate').value=dateToday();$('pDate').value=dateToday();
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden');}));
+$('loginBtn').onclick=async()=>{ $('loginMsg').textContent='लॉगिन हो रहा है…'; const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value}); if(error){$('loginMsg').textContent=error.message;$('loginMsg').className='error';}else{await boot();}};
+$('logoutBtn').onclick=async()=>{await db.auth.signOut();$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');};
+db.auth.onAuthStateChange((_event,session)=>{if(session){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('userEmail').textContent=session.user.email||'';}else{$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');}});
+async function loadTable(table){const {data,error}=await db.from(table).select('*').order('created_at',{ascending:false});if(error)throw error;return data||[];}
+async function boot(){try{$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');const {data:{user}}=await db.auth.getUser();$('userEmail').textContent=user?.email||'';msg('Cloud डेटा लोड हो रहा है…');[customers,orders,payments,campaigns]=await Promise.all([loadTable('customers'),loadTable('orders'),loadTable('payments'),loadTable('campaigns')]);render();msg('Supabase Cloud से सफलतापूर्वक कनेक्ट हो गया।');}catch(e){msg('डेटा लोड नहीं हुआ: '+e.message,true);}}
+function render(){
+$('sCustomers').textContent=customers.length;$('sOrders').textContent=orders.length;$('sPaid').textContent=money(payments.reduce((a,p)=>a+Number(p.amount||0),0));$('sCampaigns').textContent=campaigns.length;
+$('customerRows').innerHTML=customers.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone||'')}</td><td>${esc(c.service_interest||'')}</td><td>${esc(c.status||'')}</td><td><div class="rowactions"><button class="danger" onclick="del('customers','${c.id}')">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="5">अभी कोई ग्राहक नहीं है।</td></tr>';
+$('oCustomer').innerHTML='<option value="">ग्राहक चुनें</option>'+customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+$('pCustomer').innerHTML='<option value="">ग्राहक चुनें</option>'+customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+$('pOrder').innerHTML='<option value="">Order चुनें</option>'+orders.map(o=>`<option value="${o.id}">${esc(o.service)} - ${money(o.amount)}</option>`).join('');
+$('orderRows').innerHTML=orders.map(o=>{let c=customers.find(x=>x.id===o.customer_id);return `<tr><td>${esc(c?.name||'—')}</td><td>${esc(o.service)}</td><td>${money(o.amount)}</td><td>${money(o.paid_amount)}</td><td>${esc(o.status)}</td><td><div class="rowactions"><button class="danger" onclick="del('orders','${o.id}')">Delete</button></div></td></tr>`}).join('')||'<tr><td colspan="6">अभी कोई ऑर्डर नहीं है।</td></tr>';
+$('paymentRows').innerHTML=payments.map(p=>{let c=customers.find(x=>x.id===p.customer_id);return `<tr><td>${esc(p.payment_date||'')}</td><td>${esc(c?.name||'—')}</td><td>${money(p.amount)}</td><td>${esc(p.payment_method||'')}</td><td><div class="rowactions"><button class="danger" onclick="del('payments','${p.id}')">Delete</button></div></td></tr>`}).join('')||'<tr><td colspan="5">अभी कोई पेमेंट नहीं है।</td></tr>';
+$('campaignRows').innerHTML=campaigns.map(m=>`<tr><td>${esc(m.campaign_name)}</td><td>${esc(m.channel||'')}</td><td>${money(m.budget)}</td><td>${esc(m.status||'')}</td><td><div class="rowactions"><button class="danger" onclick="del('campaigns','${m.id}')">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="5">अभी कोई कैंपेन नहीं है।</td></tr>';
+}
+async function insert(table,obj){const {error}=await db.from(table).insert(obj);if(error)throw error;await boot();}
+async function addCustomer(){let name=$('cName').value.trim();if(!name)return alert('ग्राहक का नाम लिखें।');try{await insert('customers',{name,phone:$('cPhone').value.trim()||null,whatsapp:$('cWhatsapp').value.trim()||null,email:$('cEmail').value.trim()||null,lead_source:$('cSource').value.trim()||null,service_interest:$('cService').value||null,status:$('cStatus').value,follow_up:$('cFollow').value||null,notes:$('cNotes').value.trim()||null});hideForm('customerForm');['cName','cPhone','cWhatsapp','cEmail','cSource','cFollow','cNotes'].forEach(x=>$(x).value='');}catch(e){msg('ग्राहक सेव नहीं हुआ: '+e.message,true);}}
+async function addOrder(){let amount=Number($('oAmount').value||0),paid=Number($('oPaid').value||0);if(paid>amount)return alert('Paid Amount कुल राशि से अधिक नहीं हो सकती।');try{await insert('orders',{customer_id:$('oCustomer').value||null,service:$('oService').value,amount,paid_amount:paid,status:$('oStatus').value,order_date:$('oDate').value||dateToday(),notes:$('oNotes').value.trim()||null});hideForm('orderForm');}catch(e){msg('ऑर्डर सेव नहीं हुआ: '+e.message,true);}}
+async function addPayment(){let amount=Number($('pAmount').value||0);if(amount<=0)return alert('पेमेंट राशि लिखें।');try{await insert('payments',{order_id:$('pOrder').value||null,customer_id:$('pCustomer').value||null,amount,payment_method:$('pMethod').value,payment_date:$('pDate').value||dateToday(),notes:$('pNotes').value.trim()||null});hideForm('paymentForm');}catch(e){msg('पेमेंट सेव नहीं हुआ: '+e.message,true);}}
+async function addCampaign(){let name=$('mName').value.trim();if(!name)return alert('कैंपेन का नाम लिखें।');try{await insert('campaigns',{campaign_name:name,channel:$('mChannel').value,budget:Number($('mBudget').value||0),sent_count:Number($('mSent').value||0),status:$('mStatus').value,notes:$('mNotes').value.trim()||null});hideForm('campaignForm');$('mName').value='';}catch(e){msg('कैंपेन सेव नहीं हुआ: '+e.message,true);}}
+async function del(table,id){if(!confirm('क्या आप यह रिकॉर्ड डिलीट करना चाहते हैं?'))return;try{const {error}=await db.from(table).delete().eq('id',id);if(error)throw error;await boot();}catch(e){msg('डिलीट नहीं हुआ: '+e.message,true);}}
+(async()=>{const {data:{session}}=await db.auth.getSession();if(session)await boot();})();
 </script>
 </body>
 </html>
-
- 
